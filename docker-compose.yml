@@ -1,0 +1,59 @@
+# Docker Compose for mqttuns — UNS Topic Monitor
+# Subscribes to v1.0/# and caches all topic data in Valkey
+#
+# Requires: docker network create fnkit-network
+# Requires: fnkit-cache running (fnkit cache start)
+# Requires: an MQTT broker
+
+services:
+  mqttuns:
+    build: .
+    container_name: mqttuns
+    environment:
+      # MQTT broker connection
+      - MQTT_BROKER=mqtts://mqtt.maxbain.es:8883
+      # Function target — # for wildcard (subscribes to v1.0/#)
+      - FUNCTION_TARGET=#
+      # Topic prefix (UNS framework v1.0 namespace)
+      - MQTT_TOPIC_PREFIX=v1.0
+      # MQTT QoS level (0, 1, or 2)
+      - MQTT_QOS=1
+      # MQTT client identifier (auto-generated if empty)
+      - MQTT_CLIENT_ID=
+      # MQTT broker authentication
+      - MQTT_USERNAME=
+      - MQTT_PASSWORD=
+      # TLS: path to CA certificate
+      - MQTT_CA=
+      # mTLS: path to client certificate and key
+      - MQTT_CERT=
+      - MQTT_KEY=
+      # Whether to reject unauthorized TLS certificates
+      - MQTT_REJECT_UNAUTHORIZED=false
+      # Shared cache (Valkey/Redis)
+      - CACHE_URL=redis://fnkit-cache:6379
+      # Cache key prefix for UNS data
+      - CACHE_KEY_PREFIX=uns
+      # Cache TTL in seconds (0 = no expiry)
+      - CACHE_TTL=0
+    networks:
+      - fnkit-network
+    restart: unless-stopped
+
+networks:
+  fnkit-network:
+    name: fnkit-network
+    external: true
+# Usage:
+#   docker compose up -d
+#
+# The function subscribes to v1.0/# and writes all messages to cache:
+#   uns:topics                     → SET of all discovered topics
+#   uns:data:<topic>               → latest payload
+#   uns:prev:<topic>               → previous payload
+#   uns:meta:<topic>               → {last_updated, count, first_seen}
+#
+# Query from any function or CLI:
+#   docker exec fnkit-cache valkey-cli SMEMBERS uns:topics
+#   docker exec fnkit-cache valkey-cli GET "uns:data:v1.0/enterprise/site1/area1/line1"
+#   docker exec fnkit-cache valkey-cli GET "uns:prev:v1.0/enterprise/site1/area1/line1"
