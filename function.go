@@ -18,10 +18,10 @@ import (
 // All UNS topic data is written here for other functions to consume.
 
 var (
-	cache      *redis.Client
-	ctx        = context.Background()
-	keyPrefix  string
-	cacheTTL   time.Duration
+	cache     *redis.Client
+	ctx       = context.Background()
+	keyPrefix string
+	cacheTTL  time.Duration
 )
 
 func init() {
@@ -47,23 +47,18 @@ func init() {
 	} else {
 		log.Printf("[mqttuns] Connected to cache at %s", cacheURL)
 	}
-
-	// Register the UNS monitor function.
-	// With FUNCTION_TARGET=# and MQTT_TOPIC_PREFIX=v1.0
-	// the framework subscribes to v1.0/# — all UNS topics.
-	functions.MQTT("#", unsMonitor)
 }
 
-// ── UNS Monitor ──────────────────────────────────────────────────────
-// Receives every message on v1.0/# and writes it to the shared cache.
+// UnsMonitor is the exported handler invoked for every message on v1.0/#.
+// It writes the payload to cache, shifts the previous value, and tracks metadata.
 //
 // Cache key layout:
-//   uns:topics                          → SET of all discovered topic paths
-//   uns:data:<full/topic/path>          → latest payload (raw JSON)
-//   uns:prev:<full/topic/path>          → previous payload (raw JSON)
-//   uns:meta:<full/topic/path>          → {"last_updated":..., "count":..., "first_seen":...}
-
-func unsMonitor(req *functions.MqttRequest, res functions.MqttResponse) {
+//
+//	uns:topics                          → SET of all discovered topic paths
+//	uns:data:<full/topic/path>          → latest payload (raw JSON)
+//	uns:prev:<full/topic/path>          → previous payload (raw JSON)
+//	uns:meta:<full/topic/path>          → {"last_updated":..., "count":..., "first_seen":...}
+func UnsMonitor(req *functions.MqttRequest, res functions.MqttResponse) {
 	topic := req.Topic
 	payload := string(req.Payload)
 
@@ -98,7 +93,6 @@ func unsMonitor(req *functions.MqttRequest, res functions.MqttResponse) {
 	}
 
 	// No response needed — this is a silent monitor.
-	// Use res.End() to signal completion without publishing a reply.
 	res.End()
 }
 
