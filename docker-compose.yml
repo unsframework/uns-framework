@@ -12,8 +12,8 @@ services:
     environment:
       # MQTT broker connection
       - MQTT_BROKER=mqtts://mqtt.maxbain.es:8883
-      # Function target — # for wildcard (subscribes to v1.0/#)
-      - FUNCTION_TARGET=#
+      # Function target name (registry lookup)
+      - FUNCTION_TARGET=unsMonitor
       # Topic prefix (UNS framework v1.0 namespace)
       - MQTT_TOPIC_PREFIX=v1.0
       # MQTT QoS level (0, 1, or 2)
@@ -30,6 +30,8 @@ services:
       - MQTT_KEY=
       # Whether to reject unauthorized TLS certificates
       - MQTT_REJECT_UNAUTHORIZED=false
+      # Override subscribe topic for wildcard (v1.0/#)
+      - MQTT_SUBSCRIBE_TOPIC=v1.0/#
       # Shared cache (Valkey/Redis)
       - CACHE_URL=redis://fnkit-cache:6379
       # Cache key prefix for UNS data

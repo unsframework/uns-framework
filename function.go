@@ -47,9 +47,16 @@ func init() {
 	} else {
 		log.Printf("[mqttuns] Connected to cache at %s", cacheURL)
 	}
+
+	// Register the UNS monitor function.
+	// The wildcard subscription is configured via env vars:
+	//   FUNCTION_TARGET=unsMonitor       (registry lookup)
+	//   MQTT_SUBSCRIBE_TOPIC=v1.0/#      (actual MQTT subscription)
+	//   MQTT_TOPIC_PREFIX=v1.0           (for topic param parsing)
+	functions.MQTT("unsMonitor", unsMonitor)
 }
 
-// UnsMonitor is the exported handler invoked for every message on v1.0/#.
+// unsMonitor is invoked for every message on v1.0/#.
 // It writes the payload to cache, shifts the previous value, and tracks metadata.
 //
 // Cache key layout:
@@ -58,7 +65,7 @@ func init() {
 //	uns:data:<full/topic/path>          → latest payload (raw JSON)
 //	uns:prev:<full/topic/path>          → previous payload (raw JSON)
 //	uns:meta:<full/topic/path>          → {"last_updated":..., "count":..., "first_seen":...}
-func UnsMonitor(req *functions.MqttRequest, res functions.MqttResponse) {
+func unsMonitor(req *functions.MqttRequest, res functions.MqttResponse) {
 	topic := req.Topic
 	payload := string(req.Payload)
 

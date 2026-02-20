@@ -47,8 +47,9 @@ jobs:
             --label fnkit.deployed="$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
             --restart unless-stopped \
             -e MQTT_BROKER=mqtts://mqtt.maxbain.es:8883 \
-            -e FUNCTION_TARGET=# \
+            -e FUNCTION_TARGET=unsMonitor \
             -e MQTT_TOPIC_PREFIX=v1.0 \
+            -e MQTT_SUBSCRIBE_TOPIC=v1.0/# \
             -e MQTT_QOS=1 \
             -e MQTT_REJECT_UNAUTHORIZED=false \
             -e CACHE_URL=redis://fnkit-cache:6379 \

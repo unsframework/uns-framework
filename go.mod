@@ -3,7 +3,7 @@ module mqttuns
 go 1.21
 
 require (
-	github.com/functionkit/function-framework-go v0.1.0
+	github.com/functionkit/function-framework-go v0.2.0
 	github.com/redis/go-redis/v9 v9.7.0
 )
 

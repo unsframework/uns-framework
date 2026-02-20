@@ -9,9 +9,9 @@ COPY --from=builder /app/server /server
 
 # MQTT broker connection
 ENV MQTT_BROKER=mqtt://localhost:1883
-# Function target name — # enables wildcard subscription
-ENV FUNCTION_TARGET=#
-# Topic prefix (subscribes to {prefix}/{target} → v1.0/#)
+# Function target name
+ENV FUNCTION_TARGET=unsMonitor
+# Topic prefix
 ENV MQTT_TOPIC_PREFIX=v1.0
 # MQTT QoS level (0, 1, or 2)
 ENV MQTT_QOS=1
@@ -27,6 +27,8 @@ ENV MQTT_CERT=
 ENV MQTT_KEY=
 # Whether to reject unauthorized TLS certificates
 ENV MQTT_REJECT_UNAUTHORIZED=true
+# Override subscribe topic for wildcard (v1.0/#)
+ENV MQTT_SUBSCRIBE_TOPIC=v1.0/#
 # Shared cache (Valkey/Redis) — available to all functions on fnkit-network
 ENV CACHE_URL=redis://fnkit-cache:6379
 # Cache key prefix for UNS data

@@ -10,8 +10,8 @@ github.com/dgryski/go-rendezvous v0.0.0-20200823014737-9f7001d12a5f h1:lO4WD4F/r
 github.com/dgryski/go-rendezvous v0.0.0-20200823014737-9f7001d12a5f/go.mod h1:cuUVRXasLTGF7a8hSLbxyZXjz+1KgoB3wDUb6vlszIc=
 github.com/eclipse/paho.golang v0.21.0 h1:cxxEReu+iFbA5RrHfRGxJOh8tXZKDywuehneoeBeyn8=
 github.com/eclipse/paho.golang v0.21.0/go.mod h1:GHF6vy7SvDbDHBguaUpfuBkEB5G6j0zKxMG4gbh6QRQ=
-github.com/functionkit/function-framework-go v0.1.0 h1:nr/1PxU3RzDI7LHbbQ9R4NrUVBPBy6jA2hgmMwRc86w=
-github.com/functionkit/function-framework-go v0.1.0/go.mod h1:6YKVLWt6PryryKHwZvjPhKhxi72jF9jJb7UnpTxdSmc=
+github.com/functionkit/function-framework-go v0.2.0 h1:+ylBBWOpf8JLCd4bMn2VmFRt0rK85MjW3yhVSut71tA=
+github.com/functionkit/function-framework-go v0.2.0/go.mod h1:6YKVLWt6PryryKHwZvjPhKhxi72jF9jJb7UnpTxdSmc=
 github.com/google/go-cmp v0.5.9 h1:O2Tfq5qg4qc4AmwVlvv0oLiVAGB7enBSJ2x2DqQFi38=
 github.com/google/go-cmp v0.5.9/go.mod h1:17dUlkBOakJ0+DkrSSNjCkIjxS6bF9zb3elmeNGIjoY=
 github.com/gorilla/websocket v1.5.1 h1:gmztn0JnHVt9JZquRuzLw3g4wouNVzKL15iLr/zn/QY=
