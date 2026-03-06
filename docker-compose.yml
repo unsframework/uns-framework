@@ -1,4 +1,4 @@
-# Docker Compose for mqttuns — UNS Topic Monitor
+# Docker Compose for uns-framework — UNS Topic Monitor
 # Subscribes to v1.0/# and caches all topic data in Valkey
 #
 # Requires: docker network create fnkit-network
@@ -6,9 +6,9 @@
 # Requires: an MQTT broker
 
 services:
-  mqttuns:
+  uns-framework:
     build: .
-    container_name: mqttuns
+    container_name: uns-framework
     environment:
       # MQTT broker connection
       - MQTT_BROKER=mqtts://mqtt.maxbain.es:8883

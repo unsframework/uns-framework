@@ -1,4 +1,4 @@
-# mqttuns — UNS Topic Monitor
+# uns-framework — UNS Topic Monitor
 
 A single fnkit Go MQTT function that monitors the entire [UNS Framework](https://www.unsframework.com) namespace and caches all topic data in the shared Valkey cache.
 
@@ -12,7 +12,7 @@ MQTT Broker (v1.0/#)
     │
     ▼
 ┌──────────────────────────────┐
-│  mqttuns                     │
+│  uns-framework                     │
 │  Receives every message on   │
 │  v1.0/# and writes to cache │
 │                              │
@@ -47,7 +47,7 @@ fnkit cache start
 docker compose up -d
 
 # Check logs
-docker logs -f mqttuns
+docker logs -f uns-framework
 ```
 
 ## Querying the Cache
@@ -112,6 +112,6 @@ By subscribing to `v1.0/#`, this function captures the entire namespace and make
 
 ## Built With
 
-- [fnkit](https://github.com/maxbaines/fnkit) — scaffolded with `fnkit go-mqtt mqttuns`
+- [fnkit](https://github.com/maxbaines/fnkit) — scaffolded with `fnkit go-mqtt uns-framework`
 - [function-framework-go](https://github.com/functionkit/function-framework-go) — MQTT function framework
 - [go-redis](https://github.com/redis/go-redis) — Valkey/Redis client

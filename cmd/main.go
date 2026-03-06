@@ -4,7 +4,7 @@ import (
 	"log"
 
 	// Blank-import the function package so the init() runs
-	_ "mqttuns"
+	_ "uns-framework"
 	"github.com/functionkit/function-framework-go/funcframework"
 )
 

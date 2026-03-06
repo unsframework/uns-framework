@@ -1,4 +1,4 @@
-module mqttuns
+module uns-framework
 
 go 1.21
 

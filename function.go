@@ -43,9 +43,9 @@ func init() {
 
 	// Verify cache connection
 	if err := cache.Ping(ctx).Err(); err != nil {
-		log.Printf("[mqttuns] Warning: cache not reachable at %s: %v", cacheURL, err)
+		log.Printf("[uns-framework] Warning: cache not reachable at %s: %v", cacheURL, err)
 	} else {
-		log.Printf("[mqttuns] Connected to cache at %s", cacheURL)
+		log.Printf("[uns-framework] Connected to cache at %s", cacheURL)
 	}
 
 	// Register the UNS monitor function.
@@ -96,7 +96,7 @@ func unsMonitor(req *functions.MqttRequest, res functions.MqttResponse) {
 
 	// Execute pipeline
 	if _, err := pipe.Exec(ctx); err != nil {
-		log.Printf("[mqttuns] Cache pipeline error for %s: %v", topic, err)
+		log.Printf("[uns-framework] Cache pipeline error for %s: %v", topic, err)
 	}
 
 	// No response needed — this is a silent monitor.

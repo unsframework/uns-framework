@@ -1,5 +1,5 @@
 # FnKit Deploy — Forgejo Actions
-# Builds and deploys the mqttuns UNS topic monitor on every push to main
+# Builds and deploys the uns-framework UNS topic monitor on every push to main
 # Subscribes to v1.0/# and caches all UNS data in Valkey
 #
 # Pipeline: git push → build image → deploy container → health check
@@ -16,7 +16,7 @@ jobs:
 
       - name: Build image
         run: |
-          FUNCTION_NAME="mqttuns"
+          FUNCTION_NAME="uns-framework"
           IMAGE_NAME="fnkit-fn-${FUNCTION_NAME}:latest"
           IMAGE_PREV="fnkit-fn-${FUNCTION_NAME}:prev"
 
